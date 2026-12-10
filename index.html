@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message for Hagar ❤️</title>
+
+    <style>
+        :root {
+            --pink: #ed79ad;
+            --purple: #b78af0;
+            --ink: #292632;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Tahoma, Arial, sans-serif;
+            color: var(--ink);
+            background: linear-gradient(135deg, #fce4f3, #e8ddff);
+            overflow-x: hidden;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 28px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(150, 90, 160, 0.15);
+            animation: appear 0.8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bear {
+            font-size: 85px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #bb63a9;
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #777080;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #ead5ef;
+            border-radius: 15px;
+            outline: none;
+            font-size: 17px;
+            text-align: center;
+            direction: ltr;
+            transition: 0.3s;
+            background: #fffaff;
+        }
+
+        .password-input:focus {
+            border-color: #ce83c5;
+            box-shadow: 0 0 10px rgba(206, 131, 197, 0.2);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #e98cc7, #a88be9);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(180, 110, 190, 0.25);
+        }
+
+        .hint {
+            margin-top: 22px;
+            padding: 13px;
+            border-radius: 13px;
+            background: #f9eef8;
+            color: #a36d9e;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .message {
+            min-height: 28px;
+            margin-top: 18px;
+            font-size: 15px;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        .success {
+            color: #50a777;
+        }
+
+        .error {
+            color: #df638b;
+        }
+
+        .footer {
+            margin-top: 22px;
+            color: #b48aae;
+            font-size: 13px;
+        }
+
+        .heart {
+            position: fixed;
+            color: rgba(204, 126, 190, 0.3);
+            font-size: 22px;
+            animation: float 5s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% { opacity: 1; }
+            to {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .envelope-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .envelope-screen h1 {
+            margin-bottom: 30px;
+        }
+
+        .envelope {
+            position: relative;
+            width: min(82vw, 360px);
+            height: 235px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            perspective: 900px;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            inset: 35px 0 0;
+            background: linear-gradient(135deg, #f5a8c9, #d879ad);
+            border-radius: 12px;
+            box-shadow: 0 18px 35px rgba(133, 76, 113, 0.24);
+            z-index: 1;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            inset: 35px 0 0;
+            background: linear-gradient(145deg, #f8bfd7, #df8bb6);
+            clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+            border-radius: 12px;
+            z-index: 3;
+        }
+
+        .envelope-letter {
+            position: absolute;
+            top: 67px;
+            left: 12%;
+            width: 76%;
+            height: 145px;
+            border-radius: 8px;
+            background: #fffafc;
+            box-shadow: 0 5px 16px rgba(104, 72, 91, 0.16);
+            z-index: 2;
+            transform: translateY(45px);
+            opacity: 0;
+            transition: transform 1s ease 0.35s, opacity 0.2s ease 0.35s;
+        }
+
+        .envelope-letter::before,
+        .envelope-letter::after {
+            content: "";
+            position: absolute;
+            right: 16%;
+            width: 68%;
+            height: 6px;
+            border-radius: 10px;
+            background: #efbdd2;
+        }
+
+        .envelope-letter::before {
+            top: 45px;
+        }
+
+        .envelope-letter::after {
+            top: 70px;
+            width: 52%;
+            background: #d9c7ef;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 35px;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            background: linear-gradient(135deg, #ffc8dc, #e991bd);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.8s ease;
+            z-index: 4;
+        }
+
+        .envelope-seal {
+            position: absolute;
+            top: 128px;
+            left: calc(50% - 22px);
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #d65d99;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 6px 15px rgba(143, 58, 103, 0.35);
+            z-index: 5;
+            transition: opacity 0.3s ease;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope.open .envelope-seal {
+            opacity: 0;
+        }
+
+        .envelope.open .envelope-letter {
+            transform: translateY(-65px);
+            opacity: 1;
+        }
+
+        .open-label {
+            margin-top: 22px;
+            color: #a45b88;
+            font-size: 18px;
+            font-weight: bold;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        #home {
+            max-width: 850px;
+            margin: auto;
+            padding: 44px 20px 70px;
+            position: relative;
+            z-index: 1;
+        }
+
+        #home.reveal .brand,
+        #home.reveal .note,
+        #home.reveal footer {
+            opacity: 0;
+            animation: revealItem 0.8s ease forwards;
+        }
+
+        #home.reveal .brand {
+            animation-delay: 0.15s;
+        }
+
+        #home.reveal .note {
+            animation-delay: 0.55s;
+        }
+
+        #home.reveal footer {
+            animation-delay: 1.1s;
+        }
+
+        @keyframes revealItem {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .brand .tiny {
+            color: #777184;
+            font-size: 14px;
+        }
+
+        .brand h1 {
+            font-size: 38px;
+            margin: 0;
+        }
+
+        .brand h1 b {
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .note {
+            position: relative;
+            max-width: 650px;
+            min-height: 220px;
+            margin: 0 auto 28px;
+            padding: 30px 28px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 12px 35px rgba(119, 113, 138, 0.13);
+            transform: rotate(-0.4deg);
+            line-height: 2.2;
+            font-size: 17px;
+            white-space: pre-line;
+        }
+
+        .tape {
+            position: absolute;
+            top: -13px;
+            left: 42%;
+            width: 95px;
+            height: 27px;
+            background: rgba(237, 121, 173, 0.6);
+            transform: rotate(-4deg);
+            border-radius: 3px;
+        }
+
+        .signature {
+            text-align: center;
+            color: #b34d83;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 760px;
+            margin: 25px auto;
+        }
+
+        .photo {
+            --rotation: -2deg;
+            position: relative;
+            padding: 30px 10px 22px;
+            background: white;
+            box-shadow: 0 9px 24px rgba(119, 113, 138, 0.15);
+            transform: rotate(var(--rotation));
+        }
+
+        .photo.reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(45px) rotate(var(--rotation)) scale(0.96);
+        }
+
+        .photo.reveal-on-scroll.is-visible {
+            animation: revealPhoto 0.8s ease forwards;
+        }
+
+        .photo.reveal-on-scroll:nth-child(2).is-visible {
+            animation-delay: 0.15s;
+        }
+
+        .photo.reveal-on-scroll:nth-child(3).is-visible {
+            animation-delay: 0.3s;
+        }
+
+        .photo.reveal-on-scroll:nth-child(4).is-visible {
+            animation-delay: 0.45s;
+        }
+
+        .photo.reveal-on-scroll:nth-child(5).is-visible {
+            animation-delay: 0.6s;
+        }
+
+        .photo.reveal-on-scroll:nth-child(6).is-visible {
+            animation-delay: 0.75s;
+        }
+
+        .photo:nth-child(2) {
+            --rotation: 2deg;
+        }
+
+        .photo:nth-child(3) {
+            --rotation: -1deg;
+        }
+
+        @keyframes revealPhoto {
+            from {
+                opacity: 0;
+                transform: translateY(35px) rotate(var(--rotation)) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotate(var(--rotation)) scale(1);
+            }
+        }
+
+        .photo img {
+            display: block;
+            width: 100%;
+            height: 380px;
+            padding: 10px;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            background: #e7e3ed;
+        }
+
+        .photo::before {
+            content: "";
+            position: absolute;
+            top: -9px;
+            left: 35%;
+            width: 70px;
+            height: 22px;
+            background: rgba(185, 154, 240, 0.65);
+            z-index: 1;
+            transform: rotate(-4deg);
+        }
+
+        footer {
+            text-align: center;
+            color: #938b9d;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 700px) {
+            .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            #home {
+                padding-top: 35px;
+            }
+
+            .brand h1 {
+                font-size: 32px;
+            }
+
+            .note {
+                padding: 25px 20px;
+                font-size: 15px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                max-width: 340px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <audio
+        id="backgroundMusic"
+        src="MUSIC/وماله - عمرو دياب (بيانو)(MP3_160K).mp3"
+        loop
+        preload="auto"
+    ></audio>
+
+    <main class="login-screen" id="loginScreen">
+        <div class="card">
+            <div class="bear">🧸</div>
+            <h1>استنى استنى! ❤️</h1>
+
+            <p class="description">
+                إيه ده؟! إنتِ وصلتي للجواب؟ 🥺
+                <br>
+                بس استني شوية...
+                <br>
+                الجواب ده سر ومش أي حد يقدر يفتحه!
+            </p>
+
+            <form id="passwordForm">
+                <input
+                    type="password"
+                    id="password"
+                    class="password-input"
+                    placeholder="اكتبي كلمة المرور..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit">افتحي الجواب 💌</button>
+            </form>
+
+            <div class="message" id="message" aria-live="polite"></div>
+
+            <div class="hint">
+                💡 تلميح صغير:
+                <br>
+                فاكرة التاريخ المميز؟
+                اكتبيه بالترتيب: يوم / شهر / سنة 😉
+            </div>
+
+            <div class="footer">Made with love by Youssef ❤️</div>
+        </div>
+    </main>
+
+    <section class="envelope-screen" id="envelopeScreen" hidden>
+        <h1>فيه حاجة مخصوصة ليكي ❤️</h1>
+        <button class="envelope" id="envelope" type="button" aria-label="افتحي الظرف">
+            <span class="envelope-letter"></span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-seal">♡</span>
+        </button>
+        <div class="open-label">Open 💌</div>
+    </section>
+
+    <main id="home" hidden>
+        <header class="brand">
+            <div class="tiny">✦❤️ Special Message for you ✦</div>
+            <h1>♡ <b>Hager</b></h1>
+        </header>
+
+        <article class="note">
+            <div class="tape"></div>
+            <div>عايز اقولك انك احلي واجمل بنوته في الدنيا كلها واني بجد مبسوط وانا معاكي انتي احلي واجمل بنوته في الدنيا كلها و اطيب قلب في الدنيا بجد
+              انتي تستاهلي كل الخير اللي في الدنيا كلها تستاهلي اني اتعب علشانك بجد وافضل احاول واحاول علشان خاطرك
+              انا مش عارف انا حبيتك كده ازاي بجد وخصوصا في المده القصيره دي بس انا بجد بقيت بدمنك بدمن وجودك بدمن ضحكتك اللي بتنسيني اي هم ف الدنيا وانا معاكي مش بفكر في اي حاجه خالص بدمن كسوفك وانا قاعد بحب فيكي وانتي مش عارفه تقولي ايه 😂
+              بدوووب في نظره عنيكي والله 🥹 بمجرد ما ابص فيها بنسي اي حاجه في الدنيا بنسي الدنيا كلها بجد والله وانا معاكي ❤️
+              بغير عليكي من اقل حاجه والله بس علشان بحبك اووووي والله بجد ❤️❤️
+              عايزك معايا علطول مابقتش بقدر اعيش من غيرك بجد ببقي هتجنن عليكي وبتوحشيني اووووي والله ❤️
+              عايزك تبقي متطمنه وعارفه اني بجد والله بحبك وبمووووت فيكي اووووي وطول مانا فيا الروح هفضل احاول واتعب علشانك علشان انتي بجد تستاهلي ده و علشان اشوفك مبسوطه 
+               و اشوف ضحكتك اللي مدوباني فيكي دي ❤️❤️
+               بحب ضحكنا مع بعض ولما بنرخم علي بعض ❤️
+               بموووتتتت فيكي وانتي متضايقه ومتعصبه كده 😂❤️❤️
+               بعشق كل تفاصيلك ي هاجر بجد والله كل حاجه معاكي انا بحبها وبعشقها علشان معاكي انتي ❤️❤️
+              انا عمري في حياتي ماهسيبك يا كل حياتي والله وربنا يقدرني وابسطك واخليكي اسعد واحده في الدنيا دي كلها ❤️❤️
+              عمري ما هزعلك او اضايقك ف يوم من الايام والله لان انتي اغلي حاجه عندي في الدنيا كلها ❤️❤️❤️❤️
+              بجد انا لو قعدت اتكلم واكتب من هنا للسنه الجايه انا عمري ماهخلص لأن مفيش اي كلام ممكن يوصفك ولا يوصف انا بحبك وبموت فيكي اوووي ازايي❤️❤️
+              انتي بنتي و حبيبتي ومراتي وكل دنيتي بجد والله ❤️❤️
+              بحبك ودااااييييييببببببب فييييككككييييي اووووووووي يا احلي واجمل ميس ف الدنيا كلها 😘❤️
+              بحبك اووووووي والله يا هاجر ❤️❤️
+            </div>
+            <div class="signature">Youssef</div>
+        </article>
+
+        <section class="gallery">
+            <div class="photo reveal-on-scroll"><img src="photos/Gemini_Generated_Image_5h8x9a5h8x9a5h8x.jpeg" alt=" "></div>
+            <div class="photo reveal-on-scroll"><img src="photos/Gemini_Generated_Image_602wd602wd602wd6.jpeg" alt=" "></div>
+            <div class="photo reveal-on-scroll"><img src="photos/Gemini_Generated_Image_8cvwnz8cvwnz8cvw.jpeg" alt=""></div>
+            <div class="photo reveal-on-scroll"><img src="photos/Gemini_Generated_Image_d76f0kd76f0kd76f.jpeg" alt=""></div>
+            <div class="photo reveal-on-scroll"><img src="photos/Screenshot_20261210_141823_com.huawei.himovie.overseas.jpg" alt=""></div>
+            <div class="photo reveal-on-scroll"><img src="photos/Snapchat-1185483712.jpg" alt=""></div>
+
+        </section>
+
+        <footer>بحبك اووووووووووييييييييييييييييي❤️❤️</footer>
+    </main>
+
+    <script>
+        const correctPassword = "26112026";
+        const form = document.getElementById("passwordForm");
+        const passwordInput = document.getElementById("password");
+        const message = document.getElementById("message");
+        const loginScreen = document.getElementById("loginScreen");
+        const envelopeScreen = document.getElementById("envelopeScreen");
+        const envelope = document.getElementById("envelope");
+        const home = document.getElementById("home");
+        const backgroundMusic = document.getElementById("backgroundMusic");
+        const photos = document.querySelectorAll(".reveal-on-scroll");
+
+        function showHome() {
+            envelopeScreen.hidden = true;
+            home.hidden = false;
+            document.body.style.background =
+                "linear-gradient(145deg, #f8f6fc, #e8e7f2)";
+            window.scrollTo(0, 0);
+            requestAnimationFrame(() => home.classList.add("reveal"));
+
+            const photoObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.18 });
+
+            photos.forEach((photo) => photoObserver.observe(photo));
+        }
+
+        function showEnvelope() {
+            loginScreen.hidden = true;
+            envelopeScreen.hidden = false;
+            document.body.style.background =
+                "linear-gradient(135deg, #fce4f3, #e8ddff)";
+            window.scrollTo(0, 0);
+        }
+
+        function openEnvelope() {
+            if (envelope.classList.contains("open")) {
+                return;
+            }
+
+            envelope.classList.add("open");
+            backgroundMusic.play().catch(() => {});
+            setTimeout(showHome, 1700);
+        }
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const enteredPassword = passwordInput.value.replace(/\D/g, "");
+
+            if (enteredPassword === correctPassword) {
+                message.className = "message success";
+                message.textContent = "Love YOU 🥹❤️";
+                setTimeout(showEnvelope, 500);
+                return;
+            }
+
+            message.className = "message error";
+            message.textContent = "مش عارفه التاريخ 🙂";
+            passwordInput.value = "";
+            passwordInput.focus();
+        });
+
+        envelope.addEventListener("click", openEnvelope);
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.textContent = "♡";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        setInterval(createHeart, 700);
+    </script>
+</body>
+</html>
