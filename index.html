@@ -629,7 +629,6 @@
     </main>
 
     <script>
-        const correctPassword = "26112026";
         const form = document.getElementById("passwordForm");
         const passwordInput = document.getElementById("password");
         const message = document.getElementById("message");
@@ -639,6 +638,14 @@
         const home = document.getElementById("home");
         const backgroundMusic = document.getElementById("backgroundMusic");
         const photos = document.querySelectorAll(".reveal-on-scroll");
+
+        async function getPasswordDigest(value) {
+            const encoded = new TextEncoder().encode(value);
+            const digest = await crypto.subtle.digest("SHA-256", encoded);
+            return Array.from(new Uint8Array(digest))
+                .map((byte) => byte.toString(16).padStart(2, "0"))
+                .join("");
+        }
 
         function showHome() {
             envelopeScreen.hidden = true;
@@ -678,12 +685,14 @@
             setTimeout(showHome, 1700);
         }
 
-        form.addEventListener("submit", function(event) {
+        form.addEventListener("submit", async function(event) {
             event.preventDefault();
 
             const enteredPassword = passwordInput.value.replace(/\D/g, "");
+            const passwordDigest =
+                "e6ee52eeb5fa066ef16be1c4681bf335edfe58c909c5fa1e02ffef6df1646c8f";
 
-            if (enteredPassword === correctPassword) {
+            if (await getPasswordDigest(enteredPassword) === passwordDigest) {
                 message.className = "message success";
                 message.textContent = "Love YOU 🥹❤️";
                 setTimeout(showEnvelope, 500);
